@@ -1,0 +1,23 @@
+{@io.quarkiverse.roq.frontmatter.runtime.model.Page page}
+{@io.quarkiverse.roq.frontmatter.runtime.model.Site site}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{#if page.source.isSiteIndex}{site.title}{#else}{page.title} | {site.title}{/if}</title>
+  {#if page.description}
+  <meta name="description" content="{page.description}">
+  {/if}
+  <link rel="canonical" href="{page.url.absolute}">
+  <link rel="author" type="text/plain" href="{site.url('/humans.txt')}">
+  <link rel="stylesheet" href="{site.url('/css/site.css')}">
+</head>
+<body>
+  {#include partials/header /}
+  <main class="container">
+    {#insert /}
+  </main>
+  {#include partials/footer /}
+</body>
+</html>

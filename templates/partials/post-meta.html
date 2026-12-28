@@ -1,0 +1,6 @@
+{@io.quarkiverse.roq.frontmatter.runtime.model.DocumentPage post}
+<p class="post-meta">
+  {#if post.draft}<strong>DRAFT</strong> &middot; {/if}
+  Posted by <span class="author">{post.data.author}</span>
+  on <time datetime="{post.date.isoDate}">{post.date.displayDate}</time>
+</p>

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{@io.quarkiverse.roq.frontmatter.runtime.model.DocumentPage page}
+<article class="post">
+  <header>
+    <h2 class="post-title">{page.title}</h2>
+    {#include partials/post-meta post=page /}
+  </header>
+  {#insert /}
+</article>
+
+<nav class="post-pager" aria-label="More news">
+  {#if page.next}
+  <a class="post-pager-newer" href="{page.next.url}">&larr; {page.next.title}</a>
+  {/if}
+  {#if page.previous}
+  <a class="post-pager-older" href="{page.previous.url}">{page.previous.title} &rarr;</a>
+  {/if}
+</nav>

@@ -1,0 +1,75 @@
+---
+layout: reference
+aliases:
+  - /documentation/reference/introduction/
+  - /documentation/reference/installation/
+  - /documentation/reference/configuration/
+  - /documentation/reference/mapping/
+  - /documentation/reference/functioncalls/
+  - /documentation/reference/transactions/
+  - /documentation/reference/authentification/
+  - /documentation/reference/javaee/
+---
+= Hibersap Reference Documentation
+:description: This documentation describes the Hibersap library.
+:keywords: Hibersap, Java, JavaEE, SAP, JCo, JCA, Cuckoo, reference, learn, how to
+:doctype: book
+:compat-mode:
+:toc: right
+:toclevels: 2
+:sectanchors:
+:sectlinks:
+:sectnums:
+:linkattrs:
+:source-language: java
+:experimental:
+:idprefix:
+:idseparator: -
+:ast: &ast;
+:dagger: pass:normal[^&dagger;^]
+:table-caption!:
+:example-caption!:
+:figure-caption!:
+:underscore: _
+
+:compat-mode!:
+
+:sapjco-version: 3.0.15
+:hibersap-version: 1.4.1
+:url-sapjco-download: https://service.sap.com/connectors
+:url-sap-community-network: https://scn.sap.com
+:url-cuckoo-ra: https://sourceforge.net/p/cuckoo-ra/home
+:url-sapbapijcaadapt: https://sourceforge.net/projects/sapbapijcaadapt
+
+
+== Introduction
+
+include::_introduction.adoc[]
+
+== Installation
+
+include::_installation.adoc[]
+
+== Configuration
+
+include::_configuration.adoc[]
+
+== Parameter Mapping
+
+include::_mapping.adoc[]
+
+== Calling SAP Functions
+
+include::_functioncalls.adoc[]
+
+== Transactions
+
+include::_transactions.adoc[]
+
+== Authentification
+
+include::_authentification.adoc[]
+
+== Java EE Integration
+
+include::_javaee.adoc[]
