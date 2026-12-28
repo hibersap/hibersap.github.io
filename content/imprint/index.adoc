@@ -1,0 +1,240 @@
+---
+title: Imprint & Privacy
+---
+[#imprint]
+== Imprint
+
+[#tech-spree]
+=== tech@spree GmbH
+
+[.no-bullet]
+* Bülowstraße 66
+* 10783 Berlin
+* Germany
+
+[.no-bullet]
+* Phone +49 30 235520-0
+* Fax +49 30 217520-12
+
+[.no-bullet]
+* Email: mailto:info@spree.de[info@spree.de]
+* Website: https://www.spree.de[www.spree.de]
+* Commercial register: AG Berlin HRB 86780
+* VAT registration number: DE 225 964 680
+
+[.no-bullet]
+* represented by:
+* {nbsp}
+* Dr. Torsten Fink
+* Heinz Wilming
+
+[#liability-notice]
+=== Liability notice
+
+tech@spree GmbH does not guarantee the accuracy, completeness, or timeliness of the information on these pages, nor does
+it guarantee uninterrupted access at all times. When we refer to third-party websites (links), tech@spree GmbH assumes no
+liability for the content of these external links, despite careful content control. The operators of the linked pages are
+solely responsible for their content. By clicking on the link, you leave the information provided by tech@spree GmbH.
+Furthermore, tech@spree GmbH excludes its liability for services, in particular for the download of files provided by
+tech@spree GmbH on the tech@spree GmbH websites.
+
+[#privacy-policy]
+== Privacy Policy
+
+We appreciate your interest in our company and our products and services, and want you to feel secure when visiting our
+website with regard to the
+protection of your personal data.
+
+We take the protection of your personal data very seriously. Compliance with legal regulations is a matter of course for
+us.
+
+[#name-of-company]
+=== Name or company of the responsible body
+
+[.no-bullet]
+* tech@spree GmbH
+* Commercial register: AG Berlin HRB 86780
+* VAT identification number: DE 225 964 680
+
+[#head-of-company2]
+=== Head of the responsible body and data processing
+
+[.no-bullet]
+* Management:
+* Dr. Torsten Fink | Heinz Wilming
+
+[#address-of-company2]
+=== Address of the responsible body
+
+[.no-bullet]
+* tech@spree GmbH
+* Bülowstraße 66
+* 10783 Berlin
+* Germany
+* Phone +49 30 235520-0
+* Fax +49 30 217520-12
+
+[#purpose-data-collection]
+=== Purpose of data collection, processing, or use
+
+The company's business is IT consulting and the development, creation, implementation, adaptation, maintenance, and
+provision of software and IT services. Data is collected solely for the purpose of fulfilling the company's business
+objectives.
+
+[#description-of-groups]
+=== Description of the groups of persons concerned and the relevant data or data categories
+
+The following personal data of groups of natural persons is collected, processed, or used to the extent necessary to
+fulfill the purpose specified in the above section “Purpose of data collection, processing, or use”:
+
+* Contractors (suppliers, subcontractors)
+* Clients (customers)
+* Prospective customers
+* Cooperation partner employees
+* Employees
+* Applicants
+
+[#recipients]
+=== Recipients or categories of recipients to whom the data may be disclosed
+
+Public authorities in the event of overriding legal provisions, external contractors, external bodies, and internal
+departments for the fulfillment of the purposes specified in the section above entitled “Purpose of data collection,
+processing, or use.”
+
+[#periods]
+=== Standard periods for the deletion of data
+
+The legislator has enacted various retention obligations and periods. After these periods have expired, the corresponding
+data is routinely deleted. If data is not affected by this, it is deleted when the purposes specified in the section above
+entitled “Purpose of data collection, processing, or use” no longer apply.
+
+[#transfer]
+=== Data transfer to third countries
+
+When embedding blog articles via the provider WordPress, data may be transferred to a third country, as the operator of the
+plugins used for this purpose is not based in Germany. The exact address can be found in the list of providers.
+
+[#protection]
+=== Data protection officer and right to information
+
+You can obtain information about the data we have stored about you at any time. If necessary, please write to:
+
+[.no-bullet]
+* *Data protection officer:*
+* {nbsp}
+* Dipl.-Ing. (FH) Torsten Rust
+* {nbsp}
+* Philosophenweg 31
+* 22763 Hamburg
+* +49 (0)177 - 863 54 96
+* mailto:info@trdsb.net[info@trdsb.net]
+
+[#withdrawal]
+=== Right of withdrawal
+
+Furthermore, you can revoke your consent to the collection and storage of your personal data by us at any time. If
+necessary, please send an email to mailto:datenschutz@spree.de[datenschutz@spree.de].
+
+If you have any further questions about our privacy policy and the processing of your personal data, you can contact our
+data protection officer directly.
+
+He is also available as a contact person in the event of requests for information, suggestions, or complaints.
+
+[#other-rights]
+=== Your other rights as a data subject
+
+You have the right to obtain information about your personal data. You can contact our data protection officer or us
+directly at any time to request this information.
+
+If your request for information is not made in writing, we may ask you to provide proof of your identity. We ask for your
+understanding in this matter.
+
+Furthermore, you have the right to correction or deletion or to restriction of processing, insofar as you are legally
+entitled to do so. The same applies to the right to data portability.
+
+You have the right to complain to a data protection supervisory authority about our processing of personal data.
+
+[#general]
+=== General information
+
+When you visit our website, personal data is also processed.
+
+In order for the pages to be displayed in your browser, the IP address of the device you are using must be processed.
+Additional information about the browser of your device is also collected.
+
+We are obliged under data protection law to ensure the confidentiality and integrity of the personal data processed by our
+IT systems.
+
+For this purpose, the following data is logged:
+
+* IP address of the accessing computer
+* Operating system of the accessing computer
+* Browser version of the accessing computer
+* Name of the accessed file
+* Date and time of access
+* Amount of data transferred
+* Referring URL
+
+The IP address is deleted from all systems used in connection with the operation of this website after no more than 4
+weeks. We can then no longer establish a personal reference from the remaining data.
+
+The data is also used to correct errors on the website and to ward off any attacks.
+
+The legal basis for this data processing is Art. 6 (1) lit. f) GDPR. Our “interest” within the meaning of Art. 6 (1) lit.
+f) is the operation of this website and the implementation of the protection goals of confidentiality, integrity, and
+availability of the data.
+
+[#contract-form]
+=== Contact form
+
+We offer a contact form on our website that you can use to request information about our products or to contact us in general.
+In addition to the voluntary information and the content of your message, we require you to provide the following
+information:
+
+* Email address
+* Title
+* Last name
+
+We need this information to process your request, address you correctly, and send you a reply.
+
+If data is no longer required in the context of a customer or prospect relationship, or if a conflicting interest of the
+customer prevails, we will delete the relevant data, provided that there are no legal retention obligations to the
+contrary.
+
+The data collected via the contact form is stored in our database for the purpose of processing your request.
+
+The legal basis for this data processing for the purpose of establishing contact is Art. 6 (1) (a) GDPR.
+
+The legal basis for this data processing for the purpose of fulfilling a contract is Art. 6 (1) (b) GDPR.
+
+[#providers]
+=== We use the following providers on our websites
+
+[cols="2,1,2a",options="header"]
+|===
+| Description | Data is transferred to a third country | Data transfer takes place on the following basis
+
+| We embed podcasts on our websites via the provider Podigee. The operator of the corresponding plugins is Podigee
+GmbH,
+Schlesische Straße 20, 10997 Berlin, Germany. When using the embedded podcasts, a connection is established to the
+servers of the web hosting provider Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany.
+| No
+| The contract for order processing is based on Art. 28 GDPR. Further information on data protection at “Podigee” can
+be found in the provider's privacy policy at: Data Protection Notice - Podigee - Podigee
+
+The legal basis for this data processing is Art. 6 (1) lit. a, 7 GDPR.
+
+| We embed blog articles from the provider Wordpress on our websites. The operator of the corresponding plugins is
+Automattic Inc., 60 29th Street #343, San Francisco, CA 94110, United States of America.
+| Yes
+| The contract for order processing is based on Art. 28 GDPR. Further information on data protection at “WordPress”
+can be found in the provider's privacy policy at: https://automattic.com/privacy/[Privacy Policy]
+
+The legal basis for this data processing is Art. 6 (1) lit. a, 7 GDPR.
+|===
+
+[#changes]
+=== Changes to this privacy policy
+
+We revise this privacy policy when changes are made to this website or when other circumstances make this necessary. The current
+version can always be found at: https://www.spree.de/privacy/[tech@spree GmbH].

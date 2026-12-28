@@ -253,23 +253,13 @@ main.container {
 
 /* --- Imprint ------------------------------------------------------------- */
 
-.no-bullet {
+.no-bullet ul {
   padding-left: 0;
   list-style: none;
 }
 
-.providers {
-  border-collapse: collapse;
-}
-
-.providers td {
-  padding: 0.5rem;
-  border: 1px solid var(--color-border);
-  vertical-align: top;
-}
-
-.providers thead td {
-  font-weight: bold;
+.no-bullet li > p {
+  margin: 0;
 }
 
 /* --- AsciiDoc content ---------------------------------------------------- */
@@ -339,6 +329,10 @@ table.tableblock td {
 
 table.tableblock p {
   margin: 0;
+}
+
+table.tableblock .paragraph + .paragraph {
+  margin-top: 0.5em;
 }
 
 .admonitionblock {
