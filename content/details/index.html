@@ -1,0 +1,40 @@
+---
+title: Details
+---
+<h2>Details</h2>
+
+<section class="feature">
+  <div>
+    <h4>Map SAP function to Java</h4>
+    <p>Use Java annotations to map the SAP function and its parameters to your Java classes.
+      You only need to map those parameters which you really need.</p>
+    <p>Simple parameters are mapped to Java fields of simple types like <code>int</code> or <code>String</code>.
+      Parameters of a complex type require you to implement a separate Java class.</p>
+  </div>
+  <img src="/img/HibersapMapping.png" alt="Java class mapped to an SAP function with Hibersap annotations">
+</section>
+
+<section class="feature feature-reversed">
+  <div>
+    <h4>Execute functions in SAP</h4>
+    <p>When you have mapped an SAP function to Java, you can use Hibersap's small and
+      effective API to actually call the function in the SAP backend.</p>
+    <p>If you already worked with modern O/R mappers like JPA, Hibersap's API should look familiar to you.
+      You can also spawn transactions around multiple calls to SAP.</p>
+  </div>
+  <img src="/img/HibersapExecuteFunction.png" alt="Java code executing an SAP function with the Hibersap API">
+</section>
+
+<section class="feature">
+  <div>
+    <h4>Configure Hibersap</h4>
+    <p>To configure Hibersap you can either create an XML configuration file <code>META-INF/hibersap.xml</code>
+      or configure Hibersap programmatically.</p>
+    <p>When using Hibersap with the SAP Java Connector you need to specify the JCo properties which will be passed on to the
+      Java connector. When using Hibersap with a Resource Adapter the SAP systems are configured in the application server's
+      JCA subsystem. Each Hibersap class which is annotated with <code>@Bapi</code> must also be listed here.</p>
+  </div>
+  <img src="/img/HibersapConfiguration.png" alt="Hibersap XML configuration file">
+</section>
+
+<p><a class="button" href="/example/">Step by step example &rarr;</a></p>

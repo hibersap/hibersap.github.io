@@ -1,0 +1,17 @@
+# Weekly update proposals (and immediate ones for security fixes) for Maven dependencies and GitHub Actions.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      quarkus-and-roq:
+        patterns:
+          - "io.quarkus*"
+          - "io.quarkiverse.roq*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
