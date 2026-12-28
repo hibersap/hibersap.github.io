@@ -9,8 +9,8 @@
   --color-heading-accent: #ba3925;
   --color-link: #2ba6cb;
   --color-link-hover: #2284a1;
-  --color-header: #333;
-  --color-footer: #136e9e;
+  /* Header and footer background, as on the former Foundation site */
+  --color-brand: #136e9e;
   --color-border: #ddd;
   --color-code-bg: #f7f7f8;
   --font-sans: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -126,7 +126,7 @@ main.container {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--color-header);
+  background: var(--color-brand);
 }
 
 .site-nav {
@@ -162,7 +162,7 @@ main.container {
 
 .site-menu a:hover,
 .site-menu a:focus {
-  color: #ccc;
+  color: #d6eaf5;
   text-decoration: none;
 }
 
@@ -170,7 +170,7 @@ main.container {
 
 .site-footer {
   padding: 1.25rem var(--space);
-  background: var(--color-footer);
+  background: var(--color-brand);
   color: #fff;
   font-size: 0.95rem;
   text-align: center;
