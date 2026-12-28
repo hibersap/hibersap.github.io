@@ -13,8 +13,6 @@
   --color-brand: #136e9e;
   --color-border: #ddd;
   --color-code-bg: #f7f7f8;
-  --font-sans: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: "Droid Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --content-width: 62.5rem;
   --space: 1rem;
 }
@@ -41,7 +39,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: var(--font-sans);
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   line-height: 1.6;
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
@@ -84,7 +82,7 @@ hr {
 
 code,
 pre {
-  font-family: var(--font-mono);
+  font-family: "Droid Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875em;
 }
 
@@ -164,6 +162,12 @@ main.container {
 .site-menu a:focus {
   color: #d6eaf5;
   text-decoration: none;
+}
+
+.site-menu a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 /* --- Footer -------------------------------------------------------------- */

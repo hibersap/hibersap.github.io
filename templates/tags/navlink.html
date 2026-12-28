@@ -1,0 +1,9 @@
+{!
+  A menu entry of the site navigation, marked with aria-current when it is the current page or contains it.
+  Usage: {#navlink path='/news/' label='News' site=site page=page /}
+!}
+{@io.quarkiverse.roq.frontmatter.runtime.model.Site site}
+{@io.quarkiverse.roq.frontmatter.runtime.model.Page page}
+{@java.lang.String path}
+{@java.lang.String label}
+<li><a href="{site.url(path)}"{#let state=page.url.path.ariaCurrent(path)}{#if state} aria-current="{state}"{/if}{/let}>{label}</a></li>

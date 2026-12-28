@@ -1,16 +1,17 @@
 {@io.quarkiverse.roq.frontmatter.runtime.model.Site site}
+{@io.quarkiverse.roq.frontmatter.runtime.model.Page page}
 <header class="site-header">
   <nav class="container site-nav" aria-label="Main">
     <a class="site-logo" href="{site.url('/')}">
       <img src="{site.url('/img/HibersapLogo.png')}" alt="Hibersap">
     </a>
     <ul class="site-menu">
-      <li><a href="{site.url('/')}">Home</a></li>
-      <li><a href="{site.url('/details/')}">Details</a></li>
-      <li><a href="{site.url('/example/')}">Example</a></li>
-      <li><a href="{site.url('/news/')}">News</a></li>
-      <li><a href="{site.url('/documentation/')}">Get Help</a></li>
-      <li><a href="{site.url('/contribute/')}">Contribute</a></li>
+      {#navlink path='/' label='Home' site=site page=page /}
+      {#navlink path='/details/' label='Details' site=site page=page /}
+      {#navlink path='/example/' label='Example' site=site page=page /}
+      {#navlink path='/news/' label='News' site=site page=page /}
+      {#navlink path='/documentation/' label='Get Help' site=site page=page /}
+      {#navlink path='/contribute/' label='Contribute' site=site page=page /}
     </ul>
   </nav>
 </header>
