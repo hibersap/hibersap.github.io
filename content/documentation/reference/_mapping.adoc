@@ -3,14 +3,14 @@ The main task of Hibersap is to map Remote Function Modules (RFMs) -- which are 
 To accomplish this, Hibersap provides a set of Java annotations that map Java classes and their fields to the elements of the function module's interface.
 This section provides detailed information on the Hibersap annotations and on how data types are converted.
 
-For a complete example of how to define Hibersap classes and mappings, see the link:/example/[Hibersap Step by Step Example] or checkout the Hibersap examples code from GitHub.
+For a complete example of how to define Hibersap classes and mappings, see the link:/example/[Hibersap step-by-step example] or check out the Hibersap example code from GitHub.
 
 
 === Hibersap Annotations
 
 Since Hibersap maps SAP Remote Function Modules to plain Java classes, an application must define one class for each function module that acts as a kind of proxy.
 This class is called a BAPI class and has to be annotated with the `@Bapi` annotation.
-(a https://en.wikipedia.org/wiki/Business_Application_Programming_Interface[BAPI], Business Application Programming Interface, is actually a subset of all Remote Function Modules in a SAP ERP system but provides a more handy term).
+(A https://en.wikipedia.org/wiki/Business_Application_Programming_Interface[BAPI], Business Application Programming Interface, is actually a subset of all Remote Function Modules in an SAP ERP system, but it is the handier term.)
 The annotation's `value` property defines the name of the corresponding function module:
 
 [source,java]
@@ -21,10 +21,10 @@ public class FlightListBapi {
 }
 ----
 
-A function module's interface usually has a set of parameters which are either of a scalar data type (such as a number, a text or a date) or of a complex data type (in ABAP a complex type is called structure, and provides a set of attributes of scalar or complex data type).
+A function module's interface usually has a set of parameters which are either of a scalar data type (such as a number, a text or a date) or of a complex data type (in ABAP, a complex type is called a structure and provides a set of attributes of scalar or complex data type).
 In Hibersap, scalar parameters can be mapped directly to a field of the BAPI Java class, whereas structures are mapped to complex Java types, i.e. classes with a set of fields.
 The classes representing an ABAP structure may be annotated with the @BapiStructure annotation, but this is not mandatory.
-Since Structure class instances need to be created by Hibersap, they must have a default constructor.
+Since structure class instances need to be created by Hibersap, they must have a default constructor.
 
 [source,java]
 ----
@@ -35,8 +35,8 @@ public class BapiRet2 {
 ----
 
 To map parameters of a function module to fields of Java classes, those fields have to be annotated with the `@Parameter` annotation.
-Here, Hibersap needs to know the name of the function module's parameter as well as its type (scalar or complex) using the annotation's value and type properties respectively.
-The Enumeration `ParameterType` defines the types `ParameterType.STRUCTURE` and `ParameterType.SIMPLE` for parameters of a complex or scalar type:
+Here, Hibersap needs to know the name of the function module's parameter as well as its type (scalar or complex), which are specified with the annotation's `value` and `type` properties, respectively.
+The enumeration `ParameterType` defines the types `ParameterType.STRUCTURE` and `ParameterType.SIMPLE` for parameters of a complex or scalar type:
 
 [source,java]
 ----
@@ -58,16 +58,16 @@ public class BapiRet2 {
 }
 ----
 
-ABAP tables are lists of complex parameters. As such they are mapped to a Java array or a `java.util.Collection` field.
+ABAP tables are lists of complex parameters. As such, they are mapped to a Java array or a `java.util.Collection` field.
 Hibersap again needs to know the name of the ABAP parameter as provided by the `@Parameter` annotation and its type as provided by the `@Table` annotation.
 It is a special characteristic of table parameters in ABAP that they import and export data in both directions.
 
 An import or export parameter can also be a table, in which case the parameter needs to be annotated with `@Import` or `@Export` and `@Parameter(..., type = ParameterType.TABLE_STRUCTURE)`.
 
-Tables that import data to the function module are filled by the Java application, Hibersap will use the application-provided array or collection to populate the table.
+Tables that import data to the function module are filled by the Java application; Hibersap uses the application-provided array or collection to populate the table.
 Tables that export data from the function module will be read by Hibersap and copied to the corresponding array or collection.
 Hibersap detects the type of its elements by the array type if it is declared as an array, or by its generic type if it is declared as a collection.
-When using a collection, it is crucial to declare it with a generic type (the class Flight in the example), otherwise Hibersap will throw an error because it cannot determine the element type:
+When using a collection, it is crucial to declare it with a generic type (the class Flight in the example); otherwise, Hibersap will throw an error because it cannot determine the element type:
 
 [source,java]
 ----
@@ -112,18 +112,18 @@ The following list shows an overview of the Hibersap annotations.
     `converter`::: An implementation of `org.hibersap.conversion.Converter`.
 
 `*@ThrowExceptionOnError*`::
-	Tells Hibersap to throw a `org.hibersap.SapException` when the function module returns errors in a `RETURN` structure or table.
+	Tells Hibersap to throw an `org.hibersap.SapException` when the function module returns errors in a `RETURN` structure or table.
     `returnStructure`:::
-      Contains the path to the BAPI's return structure or table, path elements are separated by a forward slash ('/'). The first element should be `EXPORT` or `TABLE` to indicate if the return structure is defined as an export or table parameter. The second element is the name of the return structure itself, usually `RETURN`. Default: "`EXPORT/RETURN`".
+      Contains the path to the BAPI's return structure or table; path elements are separated by a forward slash ('/'). The first element should be `EXPORT` or `TABLE` to indicate whether the return structure is defined as an export or table parameter. The second element is the name of the return structure itself, usually `RETURN`. Default: "`EXPORT/RETURN`".
     `errorMessageTypes`:::
-      The ABAP message types which Hibersap shall interpret as an error.
+      The ABAP message types that Hibersap interprets as an error.
       The return structure's field `TYPE` is compared to the message types. Default: "E", "A".
 
 
 === Type Conversion
 
 
-==== Default Conversion scheme
+==== Default Conversion Scheme
 
 The Java type of each simple field is closely related to the ABAP field's data type.
 When using Hibersap with JCo, it relies on the Java Connector's conversion scheme as shown in the following table.
@@ -133,10 +133,10 @@ When using Hibersap with JCo, it relies on the Java Connector's conversion schem
 | ABAP type | Description                | Java type
 | C         | Character                  | java.lang.String
 | N         | Numerical character        | java.lang.String
-| D         | Date                       | java.lang.Date
-| T         | Time                       | java.lang.Date
+| D         | Date                       | java.util.Date
+| T         | Time                       | java.util.Date
 | X         | Byte field                 | byte[]
-| P         | Packed number              | java.lang.BigDecimal
+| P         | Packed number              | java.math.BigDecimal
 | I         | 4-byte integer             | int
 | F         | Floating point number      | double
 | STRING    | Variable-length character  | java.lang.String
@@ -151,12 +151,12 @@ Most Resource Adapters for SAP use JCo, so the above type conversion scheme will
 ==== Custom Converters
 
 Custom converters allow for converting a parameter's data type to any Java type and vice versa.
-A common example for a custom converter is one that converts boolean values.
-ABAP does not have a boolean data type, a boolean in ABAP is usually represented by a character field of length 1.
-It evaluates to true if the parameter's value it equals to 'X', to false if the parameter's value is empty.
+A common example of a custom converter is one that converts boolean values.
+ABAP does not have a boolean data type; a boolean in ABAP is usually represented by a character field of length 1.
+It evaluates to true if the parameter's value equals 'X', and to false if the parameter's value is empty.
 With a Hibersap converter it is possible to map an ABAP "boolean" parameter to a `boolean` field in Java.
 
-You can use Hibersap converters to do any kind of data type conversion. There are a few Converters defined in package `org.hibersap.conversion`. However, it is easy to write your own converter by implementing the `org.hibersap.conversion.Converter` interface:
+You can use Hibersap converters to do any kind of data type conversion. A few converters are defined in the package `org.hibersap.conversion`. However, it is easy to write your own converter by implementing the `org.hibersap.conversion.Converter` interface:
 
 [source,java]
 ----
@@ -199,16 +199,16 @@ To use a converter, you simply annotate the field in the BAPI or Structure class
 private final boolean showDetails;
 ----
 
-You can use converters not only with simple parameters, but also with structure and table parameters. In case of a structure parameter, the object passed to `Converter.convertToJava()` will be a `java.util.Map` with the structure parameter names as keys and the parameter values as values. `Converter.convertToSap()` must return a Map like this.
+You can use converters not only with simple parameters, but also with structure and table parameters. In the case of a structure parameter, the object passed to `Converter.convertToJava()` will be a `java.util.Map` with the structure parameter names as keys and the parameter values as values. `Converter.convertToSap()` must return a Map like this.
 
 When using a converter with a table parameter, the object passed to `Converter.convertToJava()` is a `java.util.List` with `java.util.Map` instances as list elements. Each of these maps has the structure parameter name as the map's key and the parameter's value as the map's value. `Converter.convertToSap()` must return a `List` of `Map`s of the same structure.
 
 
 === Bean Validation
 
-Java Bean Validation (JSR 303) is a Java EE standard which defines an API and metadata model (in the form of Java annotations) to validate Java Beans and their attributes. If a Bean Validation provider is on the classpath of your application, Hibersap will validate the BAPI and Structure classes each time before a function gets executed.
+Java Bean Validation (JSR 303) is a Java EE standard that defines an API and metadata model (in the form of Java annotations) to validate Java Beans and their attributes. If a Bean Validation provider is on the classpath of your application, Hibersap will validate the BAPI and Structure classes each time before a function gets executed.
 
-To configure Bean Validation for your Hibersap application you may specify the validation element in the hibersap XML configuration file:
+To configure Bean Validation for your Hibersap application, you may specify the validation element in the hibersap XML configuration file:
 
 [source,xml]
 ----

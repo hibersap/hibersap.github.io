@@ -4,9 +4,9 @@ Carsten Erker
 
 We are happy to announce the Hibersap 1.2.0 release!
 
-The artifacts for the new Hibersap version can be found in Maven central.
+The artifacts for the new Hibersap version can be found in Maven Central.
 
-Besides the enhancements, we changed the license under which the Hibersap project is distributed from the Lesser GNU Public License (LGPL) to the Apache License. This should make it easier to integrate Hibersap with other libraries.
+Besides the enhancements, we changed the license under which the Hibersap project is distributed from the GNU Lesser General Public License (LGPL) to the Apache License. This should make it easier to integrate Hibersap with other libraries.
 
 ++++
 <!--more-->
@@ -30,6 +30,6 @@ Here are the changes for Hibersap 1.2.0:
 
 [link:https://github.com/hibersap/hibersap/issues/19[19]] - Change to Apache License, Version 2.0
 
-For details see the link:https://github.com/hibersap/hibersap/issues?q=milestone%3Av1.2.0+[Hibersap issue tracker]
+For details see the link:https://github.com/hibersap/hibersap/issues?q=milestone%3Av1.2.0+[Hibersap issue tracker].
 
 

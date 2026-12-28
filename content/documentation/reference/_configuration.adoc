@@ -4,7 +4,7 @@ There are two possibilities to configure Hibersap:
 * XML file configuration
 * Programmatic configuration
 
-While bootstrapping Hibersap first tries to configure itself looking for the `/META-INF/hibersap.xml` file in the classpath.
+While bootstrapping, Hibersap first tries to configure itself by looking for the `/META-INF/hibersap.xml` file in the classpath.
 When creating a SessionManager, configuration can be set or overwritten using programmatic configuration.
 
 Using XML file configuration is usually the easiest way to configure Hibersap.
@@ -12,7 +12,7 @@ Using XML file configuration is usually the easiest way to configure Hibersap.
 === XML file configuration
 
 The format of the XML configuration file is inspired by JPA's persistence.xml.
-If you have to access different SAP systems, you can define more than one SessionManager by multiplying the session-manager XML element.
+If you have to access different SAP systems, you can define more than one SessionManager by repeating the session-manager XML element.
 
 The following example shows XML file configuration when using Hibersap with JCo.
 Note that you may use the Hibersap XML schema definition as shown in the hibersap element to get validation and auto-completion in your IDE or XML editor.
@@ -42,7 +42,7 @@ Note that you may use the Hibersap XML schema definition as shown in the hibersa
 </hibersap>
 ----
 
-The following example shows the XML file configuration when using a JCA compatible resource adapter.
+The following example shows the XML file configuration when using a JCA-compatible resource adapter.
 
 [source,xml]
 ----
@@ -65,15 +65,15 @@ The following example shows the XML file configuration when using a JCA compatib
 </hibersap>
 ----
 
-Following is a complete list of Hibersap's configuration parameters.
+The following is a complete list of Hibersap's configuration parameters.
 
 context::
     The fully qualified class name of the Context class. This class must implement `org.hibersap.session.Context` and acts as a facade to the interfacing technology that is actually used.
-    Existing implementations are `org.hibersap.execution.jco.JCoContext` for the SAP Java Connector (JCo) or `org.hibersap.execution.jca.JCAContext` for a JCA compatible Resource Adapter (default: JCoContext).
+    Existing implementations are `org.hibersap.execution.jco.JCoContext` for the SAP Java Connector (JCo) or `org.hibersap.execution.jca.JCAContext` for a JCA-compatible resource adapter (default: JCoContext).
 
 jca-connection-factory::
     The JNDI name of the JCA Connection Factory.
-    This parameter has to be specified if the application uses a JCA compatible resource adapter.
+    This parameter has to be specified if the application uses a JCA-compatible resource adapter.
     The resource adapter has to be deployed on the application server independently from Hibersap and the application, defining a JNDI name for each configured `ConnectionFactory`.
     Hibersap will use this name to look up the resource adapter's `ConnectionFactory`.
 
@@ -81,36 +81,36 @@ jca-connectionspec-factory::
     The fully qualified class name of the `ConnectionSpecFactory` implementation used to get a `ConnectionSpec` object.
     A `ConnectionSpec` is used to provide data such as a user name and password for the current session.
     The existing implementations are `CuckooJcaAdapterConnectionSpecFactory` and `SapBapiJcaAdapterConnectionSpecFactory`.
-    Others may be added by implementing `org.hibersap.execution.jca.cci.ConnectionSpecFactory` interface.
+    Others may be added by implementing the `org.hibersap.execution.jca.cci.ConnectionSpecFactory` interface.
 
 properties::
     Zero or more additional properties. These depend on the interfacing technology in use. For the SAP JCo, all the JCo-specific
-    properties must be defined here. See javadoc for the class `com.sap.conn.jco.ext.DestinationDataProvider` in the JCo distribution
+    properties must be defined here. See the Javadoc of the class `com.sap.conn.jco.ext.DestinationDataProvider` in the JCo distribution
     to get a complete list of possible properties. For use with JCA, this element is not needed.
 
 annotated-classes::
     All annotated BAPI classes which are used with the `SessionManager` must be listed here.
 
 validation-mode::
-    Specifies if Bean Validation (JSR-303) shall be used. Possible values are `NONE` to deactivate Bean Validation,
+    Specifies whether Bean Validation (JSR-303) is used. Possible values are `NONE` to deactivate Bean Validation,
     `AUTO` to activate Bean Validation only if a provider is available on the classpath, and `CALLBACK` to make sure
     Bean Validation is used. With `CALLBACK`, Hibersap will throw an exception if no Bean Validation provider is
     present at runtime.
 
 bapi-interceptor-classes::
-    A list of the interceptor classes. These must implement `org.hibersap.interceptor.BapiInterceptor` and are called before and after a
-    SAP function module gets executed. Each interceptor must be defined with the fully qualified class name in a seperate
+    A list of the interceptor classes. These must implement `org.hibersap.interceptor.BapiInterceptor` and are called before and after an
+    SAP function module gets executed. Each interceptor must be defined with the fully qualified class name in a separate
     bapi-interceptor-class element.
 
 execution-interceptor-classes::
-    A list of the interceptor classes. These must implement `org.hibersap.interceptor.ExecutionInterceptor` and are called before and after a
-    SAP function module gets executed. Each interceptor must be defined with the fully qualified class name in a seperate
+    A list of the interceptor classes. These must implement `org.hibersap.interceptor.ExecutionInterceptor` and are called before and after an
+    SAP function module gets executed. Each interceptor must be defined with the fully qualified class name in a separate
     execution-interceptor-class element.
 
 To build a `SessionManager` using XML file configuration, you simply have to create an object of class `org.hibersap.configuration.AnnotationConfiguration`, specifying the `SessionManager` name as an argument.
 Note that there is also a default constructor for `AnnotationConfiguration` which can be used if there
-is only one configured `SessionManager`. Hibersap will issue a warning when there are more than one `SessionManager`s
-configured, but the no-args constructor is used.
+is only one configured `SessionManager`. Hibersap will issue a warning when more than one `SessionManager` is
+configured but the no-args constructor is used.
 
 [source,java]
 ----
@@ -125,7 +125,7 @@ After creating a `Configuration` object which will be used to build the `Session
 The information from the XML file is internally converted into a Java data structure reflecting the structure of the XML document.
 All configuration classes have Java Bean style accessor methods (get.. and set..) for their fields.
 
-When using programmatic configuration you have to change or create `SessionManagerConfig` for each `SessionManager` you want to use.
+When using programmatic configuration, you have to change or create a `SessionManagerConfig` for each `SessionManager` you want to use.
 You can use method chaining to build the object.
 The following example creates a `SessionManagerConfig` object that is equivalent to the one created internally when using XML file configuration.
 

@@ -66,7 +66,8 @@ include::_functioncalls.adoc[]
 
 include::_transactions.adoc[]
 
-== Authentification
+[[authentification]]
+== Authentication
 
 include::_authentification.adoc[]
 

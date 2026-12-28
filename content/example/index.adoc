@@ -1,4 +1,4 @@
-= Step by step example
+= Step-by-step example
 :idprefix:
 ifdef::env-github[:idprefix: user-content-]
 :idseparator: -
@@ -8,9 +8,9 @@ ifdef::env-github[:idprefix: user-content-]
 :hibersap-version: 1.4.1
 :url-sapjco-download: https://service.sap.com/connectors
 
-== Step by step example
+== Step-by-step example
 
-In this example we will create a simple Maven project which uses Hibersap to call a function in SAP and print the result to the command line.
+In this example we will create a simple Maven project that uses Hibersap to call a function in SAP and print the result to the command line.
 
 === Download and install the SAP Java Connector
 
@@ -20,11 +20,11 @@ Download SAP Java Connector 3 from {url-sapjco-download} and extract the sapjco3
 The native library implements the underlying communication protocol (SAP RFC, Remote Function Call)
 and is needed by the sapjco3.jar at runtime. Since native libraries are different for each
 operating system and processor architecture, there are different distributions for the JCo,
-e.g. Windows on Intel x86, 64 bit JVM or Mac, 32 bit JVM.
+e.g. Windows on Intel x86, 64-bit JVM or Mac, 32-bit JVM.
 Make sure to download the correct distribution for the OS/architecture combination on which your application will be running.
 
-Install the sapjco3 jar to your local Maven repository from the command line.
-In the example we assume you use version {sapjco-version}, if not so, replace to version number with the correct value:
+Install the sapjco3 jar into your local Maven repository from the command line.
+In the example, we assume that you use version {sapjco-version}; if not, replace the version number with the correct value:
 
 [source,subs="attributes"]
 ----
@@ -96,12 +96,12 @@ FUNCTION BAPI_SFLIGHT_GETLIST.
 
 The function's interface defines some parameters that represent search criteria to look up flights in SAP's database.
 The matching flights are returned in the FLIGHTLIST table, which contains information such as
-the airline carrier id, a flight connection code and departure / destination data.
+the airline carrier ID, a flight connection code and departure / destination data.
 In the RETURN structure the function may return extra messages like errors, warnings, etc.
 
-In this function, the import parameters are simple types, whereas the export and table parameter are complex data types (ABAP structures).
+In this function, the import parameters are simple types, whereas the export and table parameters are complex data types (ABAP structures).
 The RETURN parameter is of type BAPIRET2, which is a standard structure that can be found in many function modules'
-interfaces and is not specific to this BAPI. This are the individual elements:
+interfaces and is not specific to this BAPI. These are the individual elements:
 
 [options="header", cols="20%,20%,60%"]
 |===
@@ -138,7 +138,7 @@ interfaces and is not specific to this BAPI. This are the individual elements:
 
 |===
 
-The FLIGHTLIST table's lines are of type BAPISFLIST which contains the following elements:
+The FLIGHTLIST table's lines are of type BAPISFLIST, which contains the following elements:
 
 [options="header", cols="20%,20%,30%"]
 |===
@@ -163,13 +163,13 @@ The FLIGHTLIST table's lines are of type BAPISFLIST which contains the following
 
 |===
 
-Our goal is to map all those parameters to Java classes and their fields which we will achieve using Java annotations defined by Hibersap.
+Our goal is to map all those parameters to Java classes and their fields, which we will achieve using the Java annotations defined by Hibersap.
 
 ==== Implement the BAPI class
 
 Next, we will write a _BAPI class_ that acts as an adapter to the JCo function.
 The BAPI class is a simple Java class with a number of fields representing the BAPI's import,
-export and table parameters. In case the BAPI parameter being a scalar parameter, the Java field itself is of a
+export and table parameters. If the BAPI parameter is a scalar parameter, the Java field itself is of a
 simple Java type. In the case of a structure parameter, the Java field's type is of a complex type.
 A table parameter maps to an Array or a Collection of a complex type.
 
@@ -195,9 +195,9 @@ The Java fields that will be mapped to the function module's parameters are anno
 `@Import`, `@Export` or `@Table` annotations to tell Hibersap which kind of parameter it shall handle.
 Additionally, we have to specify the function module's field name
 to which it relates, using the `@Parameter` annotation.
-The `@Parameter` 's second argument, `type`, tells Hibersap if the parameter is mapped to a simple or complex type.
-The enumeration `ParameterType` defines possible values, the default type for element type being `SIMPLE`.
-In most cases we have to specify a parameter's name only. In case of table parameters the `type` argument will be
+The second argument of `@Parameter`, `type`, tells Hibersap whether the parameter is mapped to a simple or complex type.
+The enumeration `ParameterType` defines the possible values, the default being `SIMPLE`.
+In most cases, we only have to specify a parameter's name. In the case of table parameters, the `type` argument will be
 ignored by Hibersap since tables always have a complex type for each table line.
 
 // TODO put callouts into source and list individual point below the listing
@@ -251,7 +251,7 @@ to use a Converter of type `BooleanConverter` to convert the parameter AFTERNOON
 to a Java boolean value.
 See section link:/documentation/reference/#type-conversion[Type Conversion] in the Hibersap Reference Manual for a deeper discussion of custom converters.
 
-To conclude the example, we write a constructor which has all the import parameters as arguments,
+To conclude the example, we write a constructor that takes all the import parameters as arguments,
 initializing the corresponding fields:
 
 [source,java]
@@ -291,8 +291,8 @@ public boolean getAfternoon() {
 ==== Implement structure classes for complex parameters
 
 There are two more classes we need to write:
-One for the complex export parameter RETURN, which is named `BapiRet2`, after the SAP data type.
-It is another annotated simple Java class with fields related to some of the function module's parameter.
+one for the complex export parameter RETURN, which is named `BapiRet2`, after the SAP data type.
+It is another simple annotated Java class with fields related to some of the structure's fields.
 To keep the example simple, we do not map all the fields of the RETURN parameter.
 
 [source,java]
@@ -331,7 +331,7 @@ The class is annotated with `@BapiStructure` to tell Hibersap that it maps to
 a complex parameter on the SAP side. Each particular field is annotated with the
 already known `@Parameter` annotation that defines the name of the corresponding structure field.
 The `BapiRet2` class is already part of Hibersap, since this structure is used by a lot of
-SAP function modules. This means, you don't have to implement it yourself.
+SAP function modules. This means you don't have to implement it yourself.
 
 The second class we need to implement is a Java class that Hibersap will map to each row in the
 table parameter FLIGHTLIST, which in our example is simply called `Flight`.
@@ -394,9 +394,9 @@ public class Flight {
 Please note that the method `getDepartureTime()` does not simply return the field `departureTime`
 but calls a utility method `DateUtil.joinDateAndTime()`. This is done here because ABAP -- unlike Java -- does not have a
 data type that contains date and time. In ABAP such a timestamp is separated into two fields, one
-of type Date, the other of type Time. Therefore the Java Connector returns a `java.util.Date` for the SAP
-date field containing the date fraction (date at 00:00:00,000) and another java.util.Date for the time
-field containing the time fraction (i.e. Jan. 1st, 1970 plus time). The utility method joins those two dates
+of type Date, the other of type Time. Therefore, the Java Connector returns a `java.util.Date` for the SAP
+date field containing the date part (date at 00:00:00,000) and another java.util.Date for the time
+field containing the time part (i.e. Jan. 1st, 1970 plus time). The utility method joins those two dates
 into one.
 
 
@@ -406,11 +406,11 @@ To configure Hibersap, we create an XML file named `hibersap.xml` in the project
 The configuration file contains information for Hibersap itself, plus properties for the SAP Java Connector.
 
 In the example we use a minimal set of JCo properties to be able to connect to the SAP system.
-All valid JCo properties are specified in the interface `com.sap.conn.jco.ext.DestinationDataProvider` of th JCo library
-(for details see javadoc provided with JCo).
+All valid JCo properties are specified in the interface `com.sap.conn.jco.ext.DestinationDataProvider` of the JCo library
+(for details, see the Javadoc provided with JCo).
 
 The values of the JCo client, user, passwd, ashost and sysnr properties must match the SAP system we are connecting to.
-This means, you need to adopt the values to your specific SAP system and user account.
+This means you need to adapt the values to your specific SAP system and user account.
 
 [source,xml]
 ----
@@ -435,22 +435,22 @@ This means, you need to adopt the values to your specific SAP system and user ac
 
 ==== Call the function module and show the results
 
-To interact with Hibersap, an instance of type `SessionManager` must be aquired.
-For each SAP system which the application interacts with a `SessionManager` is needed.
+To interact with Hibersap, an instance of type `SessionManager` must be acquired.
+A `SessionManager` is needed for each SAP system the application interacts with.
 The `SessionManager` should only be created once in an application because it is rather expensive to create.
 
 The SessionManager is responsible for creating `Sessions`.
 A `Session` represents a connection to the SAP system. The first time we call a function module
-on a Session, Hibersap aquires a connection from the underlying connection pool.
+on a Session, Hibersap acquires a connection from the underlying connection pool.
 When closing a session, the connection is returned to the pool. The application has to take care
 of closing the session whenever it is not needed anymore, preferably in a finally block.
-If the application keeps open too many sessions, the connection pool may get exhausted sooner or later.
-Any further attempt of opening another session would thus fail.
+If the application keeps too many sessions open, the connection pool may get exhausted sooner or later.
+Any further attempt to open another session would thus fail.
 
-The following function configures a Hibersap `SessionManager`.
+The following method configures a Hibersap `SessionManager`.
 First, an instance of type AnnotationConfiguration is created for the named SessionManager, as specified in hibersap.xml.
 Finally, the `SessionManager` is built.
-In a real application this should be done once, reusing the SessionManager throughout the application's lifetime.
+In a real application, this should be done once, reusing the SessionManager throughout the application's lifetime.
 
 [source,java]
 ----
@@ -464,11 +464,11 @@ public class HibersapTest {
 ----
 
 Now it is time to call the function module in SAP.
-After creating the `SessionManager` and opening a new `Session`, we create an instance of our BAPI Class,
+After creating the `SessionManager` and opening a new `Session`, we create an instance of our BAPI class,
 passing all parameters needed to execute the function.
-Then we simply call the `Session.execute()` method, passing the BAPI class which actually performs the call to SAP.
-Now the `flightListBapi` object is enriched with all the values returned by the function module which we have mapped
-to Java fields in our BAPI Class.
+Then we simply call the `Session.execute()` method, passing the BAPI object. This method performs the actual call to SAP.
+Now the `flightListBapi` object is enriched with all the values returned by the function module that we have mapped
+to Java fields in our BAPI class.
 
 [source,java]
 ----
@@ -533,11 +533,11 @@ public static void main( String[] args ) {
 
 === Run the application
 
-Build the project with maven on the command-line using `mvn compile` and run the main class, or run it directly from your IDE.
+Build the project with Maven on the command line using `mvn compile` and run the main class, or run it directly from your IDE.
 
 Make sure the application can access the JCo native library.
-The folder in which the native lib file is located must be on the application's library path.
-The library path is defined by the Java system property `java.library.path` which can be passed as a JVM option with the
+The folder in which the native library file is located must be on the application's library path.
+The library path is defined by the Java system property `java.library.path`, which can be passed as a JVM option with the
 -D command line switch.
 
 ----
@@ -548,7 +548,7 @@ When running from an IDE like IntelliJ or Eclipse, you can add the JVM option by
 When running from the command line you can directly add it to the `java` command.
 
 In the example, we are looking for all flights from Frankfurt to Berlin.
-The result should look like follows, in this example, there were two flights found.
+The result should look like the following. In this example, two flights were found.
 
 [source]
 ----
@@ -571,7 +571,7 @@ Return
 	Id:
 ----
 
-If there were no flights found which is usually the case when you didn't create test data in SAP yet,
+If no flights were found, which is usually the case if you have not yet created test data in SAP,
 SAP will return something like the following:
 
 [source]
@@ -583,6 +583,6 @@ Return
 	Id: BC_BOR
 ----
 
-Further examples can be found in the https://github.com/hibersap[Hibersap Github repository],
+Further examples can be found in the https://github.com/hibersap[Hibersap GitHub repository],
 including a Java EE application using Hibersap with the https://sourceforge.net/p/cuckoo-ra/home[Cuckoo Resource Adapter for SAP].
 

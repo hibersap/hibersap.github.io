@@ -15,7 +15,7 @@ ifdef::env-github[:idprefix: user-content-]
 link:/documentation/reference/[Hibersap Reference Manual]::
   The A to Z guide to Hibersap
 
-link:/example/[Step by step example]::
+link:/example/[Step-by-step example]::
   Develop an example application step by step
 
 
@@ -25,7 +25,7 @@ link:https://github.com/hibersap/hibersap/issues[Hibersap issue tracker]::
   Submit issues and feature requests to the Hibersap issue tracker on GitHub
 
 link:https://sourceforge.net/p/hibersap/discussion/[Hibersap Forums]::
-  Ask questions and share your ideas on the Sourceforge Hibersap forums
+  Ask questions and share your ideas on the SourceForge Hibersap forums
 
 
 === Code
@@ -40,40 +40,40 @@ link:https://github.com/hibersap/cuckoo-hibersap-example[Cuckoo Hibersap Example
 === Tooling
 
 link:https://sourceforge.net/p/cuckoo-ra/home[Cuckoo Resource Adapter for SAP]::
-  Open source resource adapter compatible to the Java EE Connector Architecture (JCA) standard.
+  Open source resource adapter compatible with the Java EE Connector Architecture (JCA) standard.
   Recommended if you use Hibersap in a Java EE application.
 
 link:https://github.com/bjoben/camel-hibersap[Apache Camel Hibersap component]::
   Component to integrate Hibersap into your link:https://camel.apache.org[Apache Camel] routes, by link:https://github.com/bjoben[Björn Bength]
 
 link:https://github.com/forge/plugin-hibersap[JBoss Forge plugin]::
-  A link:https://forge.jboss.org[JBoss Forge] plugin to generate Hibersap classes to connect to a SAP system, by link:https://github.com/mxsb[Max Schwaab]
+  A link:https://forge.jboss.org[JBoss Forge] plugin to generate Hibersap classes to connect to an SAP system, by link:https://github.com/mxsb[Max Schwaab]
 
 link:https://blog.spree.de/2012/07/12/use-jboss-forge-to-generate-hibersap-classes-calling-sap-functions/[Blog on JBoss Forge plugin]::
-  Use JBoss Forge to generate Hibersap classes that call sap functions
+  Use JBoss Forge to generate Hibersap classes that call SAP functions
 
-link:https://vimeo.com/45260307[JBoss Forge plugin screen-cast]::
-  A screen-cast on link:https://vimeo.com[Vimeo] showing how to use the JBoss Forge plugin
+link:https://vimeo.com/45260307[JBoss Forge plugin screencast]::
+  A screencast on link:https://vimeo.com[Vimeo] showing how to use the JBoss Forge plugin
 
 
 === Papers & Presentations
 
 link:https://de.slideshare.net/hwilming/sap-integration-aufjavaeeart[Integrating SAP the Java EE Way]::
-  Presentation held by link:https://github.com/cerker[Carsten Erker] on October 10th, 2012 at JBoss OneDayTalk conference in Munich
+  Presentation given by link:https://github.com/cerker[Carsten Erker] on October 10th, 2012 at the JBoss OneDayTalk conference in Munich
 
 link:https://de.slideshare.net/hwilming/red-hat-jboss-fuse-sapintegrationv06[SAP Integration with Red Hat JBoss Technologies]::
-  Presentation held by link:https://github.com/spagop[Serge Pagop] and link:https://github.com/cerker[Carsten Erker] on October 2nd, 2013 at RedHat Partner Conference, Madrid
+  Presentation given by link:https://github.com/spagop[Serge Pagop] and link:https://github.com/cerker[Carsten Erker] on October 2nd, 2013 at the Red Hat Partner Conference in Madrid
 
 link:https://www.sigs-datacom.de/uploads/tx_dmjournals/erker_fink_JS_06_14_Bp6d.pdf[Gut zugeschnitten - Alternativen für die Integration von SAP-Systemen mit Java EE]::
   Article in JavaSpektrum 6/2014 by link:https://github.com/tnfink[Torsten Fink] and link:https://github.com/cerker[Carsten Erker] (in German)
 
 link:https://jaxenter.de/Java-Magazin/Java-Magazin-910-166101[Hibersap - JCo with Pleasure]::
-  Article in Java Magazin 9/2010 by by link:https://github.com/tnfink[Torsten Fink] and link:https://github.com/cerker[Carsten Erker] (in German)
+  Article in Java Magazin 9/2010 by link:https://github.com/tnfink[Torsten Fink] and link:https://github.com/cerker[Carsten Erker] (in German)
 
 
 === Other Resources
 
-link:https://cubiccow.blogspot.de/2012/11/sap-r3-jco-without-jco.html[Sap R/3 JCo with Camel]::
+link:https://cubiccow.blogspot.de/2012/11/sap-r3-jco-without-jco.html[SAP R/3 JCo with Camel]::
   Blog about integrating Hibersap with the Apache Camel component, by link:https://github.com/warmuuh[Warmuuh]
 
 link:https://cubiccow.blogspot.de/2012/12/lombokized-hibersap.html[Lombokized Hibersap]::
